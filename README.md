@@ -1,7 +1,5 @@
 # Find local businesses without a website — free n8n workflow
 
-**Docs & live demo:** <https://ellokillox.github.io/> — install, the exact test output and what is not tested.
-
 An n8n workflow that builds the most obvious prospect list there is: **businesses that show up on
 Google Maps but have no website**. It searches Google Places API (New) in any city, paginates,
 removes businesses already saved in earlier runs, keeps only the ones with no website, and appends
@@ -21,7 +19,7 @@ nodes that ship with n8n.
    asking for more moves the run into a more expensive tier.
 4. **Dedupe by `placeId`** against previous executions (5000-key history): run it daily and it only
    appends what is new.
-5. **Only businesses with no website pass** (`tieneWeb = false`). Discarded ones end in a visible
+5. **Only businesses with no website pass** (`hasWebsite = false`). Discarded ones end in a visible
    branch instead of vanishing.
 6. **Append to Google Sheets**, 14 columns.
 
