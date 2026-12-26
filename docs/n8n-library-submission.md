@@ -24,9 +24,9 @@ without a scraping subscription and without community nodes.
 
 ### How it works
 
-1. **Set niche, city and sheet name** holds the four values you edit: the search text
-   (`clinica dental`), the city (`Santiago, Chile`), the Google region code (`CL`) and the
-   worksheet name.
+1. **Set niche, city and sheet name** holds the five values you edit: the search text
+   (`dentist`), the city (`Austin, TX`), the Google region code (`US`), the language code
+   (`en`) and the worksheet name.
 2. **Search businesses in Google Maps** calls Google Places API (New) `places:searchText` with a
    field mask that asks only for the fields this template uses, because a `*` mask bills a higher
    SKU. It follows `nextPageToken` for up to three pages of 20 results each.
@@ -40,8 +40,9 @@ without a scraping subscription and without community nodes.
 
 ### How to set up
 
-1. Open **Set niche, city and sheet name** and edit the four values. `regionCode` is the
-   two-letter country code that Google uses for the region bias (`CL`, `AR`, `MX`, `ES`, `US`).
+1. Open **Set niche, city and sheet name** and edit the five values. `regionCode` is the
+   two-letter country code that Google uses for the region bias (`US`, `GB`, `CL`, `ES`, `MX`);
+   `languageCode` is the language Google uses for the category and status labels.
 2. Create an **HTTP Header Auth** credential in n8n: header name `X-Goog-Api-Key`, value = your
    Google Places API key. Attach it to **Search businesses in Google Maps**.
 3. Create a **Google Sheets OAuth2** credential and attach it to the last node. Put the ID of
