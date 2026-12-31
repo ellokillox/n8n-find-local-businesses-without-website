@@ -3,82 +3,66 @@
   "nodes": [
     {
       "parameters": {
-        "content": "### Who it is for\n\nAgencies, consultants and freelancers who sell websites, SEO, ads or automation to local\nbusinesses. It builds a first prospect list for a new city or niche from official Google data,\nwithout a scraping subscription and without community nodes.\n\n### How it works\n\n1. **Set niche, city and sheet name** holds the five values you edit: the search text\n   (`dentist`), the city (`Austin, TX`), the Google region code (`US`), the language code\n   (`en`) and the worksheet name.\n2. **Search businesses in Google Maps** calls Google Places API (New) `places:searchText` with a\n   field mask that asks only for the fields this template uses, because a `*` mask bills a higher\n   SKU. It follows `nextPageToken` for up to three pages of 20 results each.\n3. **Flatten results into one row per business** turns the pages into one item per place with a\n   stable `placeId`, a formatted address, the phone, the rating and the review count.\n4. **Skip businesses already saved in earlier runs** drops the `placeId` values seen in previous\n   executions, so a daily run appends only new businesses instead of repeating the same list.\n5. **Keep only businesses with no website** discards the ones that already have a site: what\n   reaches the sheet is the part of the market with a visible digital gap.\n6. **Append rows to Google Sheets** writes the rows, one per business, to your worksheet.\n\n### How to set up\n\n1. Open **Set niche, city and sheet name** and edit the five values. `regionCode` is the\n   two-letter country code that Google uses for the region bias (`US`, `GB`, `CL`, `ES`, `MX`);\n   `languageCode` is the language Google uses for the category and status labels.\n2. Create an **HTTP Header Auth** credential in n8n: header name `X-Goog-Api-Key`, value = your\n   Google Places API key. Attach it to **Search businesses in Google Maps**.\n3. Create a **Google Sheets OAuth2** credential and attach it to the last node. Put the ID of\n   your spreadsheet in that node's *Document ID* field, replacing\n   `REPLACE_WITH_YOUR_SPREADSHEET_ID`.\n4. Create the worksheet (tab) with the name you wrote in step 1. Click **Execute workflow** to run it\n   from the manual trigger; the scheduled trigger is what runs it daily once you activate the workflow.\n5. When the run looks right, activate the workflow: it will run every day at 08:00 in the\n   instance timezone.\n\n### What you need\n\n- An n8n instance (developed and tested on n8n 2.x and 3.0, self-hosted).\n- A Google Cloud project with **Places API (New)** enabled, and an API key restricted to that API.\n  Places API is a paid API with a monthly free credit; this template makes at most 3 requests per\n  run and asks for a narrow field mask on purpose.\n- A Google Sheet (or any Google Drive spreadsheet) where you can create a tab.\n\n### How to extend\n\nThe last filter is the place to put your own rule: keep businesses with a rating below 4.5, with\nfewer than 30 reviews, or any other signal that matches who you sell to. The rows are plain text\nplus numbers, so you can append an AI node to write a first-contact message, or a CRM node to push\nthe rows into HubSpot, Pipedrive or Notion.\n\n### Limits, stated on purpose\n\n- Google returns at most 60 results per query (three pages of 20); to cover a whole city, change\n  the niche or the city and run it again. The dedupe keeps all of those runs in one list.\n- Businesses without a website in Google are not necessarily good prospects: some are closed, some\n  have a Facebook page only. The filter narrows the list, it does not qualify it.\n- No error handling beyond n8n defaults: if Google answers 403, check that the API is enabled and\n  that the key allows Places API (New).",
-        "height": 700,
-        "width": 700,
+        "content": "## Find local businesses without a website, in any city\n\nTurns Google Places (New) into a daily prospect list: searches a niche in a city, flattens every\nplace into one row, skips the businesses already saved in earlier runs and appends only the ones\nthat have **no website** to Google Sheets.\n\n### Before the first run\n\n1. Open **Set niche, city and sheet name** and edit the five values: search text (`dentist`), city\n   (`Austin, TX`), `regionCode` (`US`, `GB`, `CL`, `ES`, `MX`), `languageCode` and worksheet name.\n2. Attach an **HTTP Header Auth** credential to **Search businesses in Google Maps**: header\n   `X-Goog-Api-Key`, value = your Places API (New) key.\n3. Attach a **Google Sheets OAuth2** credential to the last node and replace\n   `REPLACE_WITH_YOUR_SPREADSHEET_ID` with the ID of your spreadsheet.\n4. Run it once from **Run manually**, check the sheet, then activate the workflow for the 08:00 run.\n\n### Limits, stated on purpose\n\n- Places returns at most 60 results per query (3 pages of 20): change the niche or the city and run\n  it again; the dedupe keeps every run in the same list.\n- \"No website in Google\" is a filter, not a qualification: some of those businesses are closed or\n  only have a Facebook page.\n- The field mask is narrow on purpose (a `*` mask bills a higher Places SKU): at most 3 requests\n  per run.",
+        "height": 900,
+        "width": 480,
         "color": 4
       },
-      "id": "769e5e36-e17b-431c-85e0-26e6d027ca7c",
-      "name": "NOTA - ### Who it is for",
+      "id": "4f6e45dc-bf85-4ba7-8e67-e05ce609a9b8",
+      "name": "NOTA - ## Find local businesses without a websi",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -60,
-        -560
+        -560,
+        -320
       ]
     },
     {
       "parameters": {
-        "content": "1. EDIT HERE - the only five values you need to change.\nregionCode is the two-letter country code Google uses (US, GB, CL, ES, MX).\nlanguageCode is the language of the category labels (en, es, pt).",
-        "height": 160,
-        "width": 420,
-        "color": 5
+        "content": "## 1. Start and configure the search\n\n**Run every day at 08:00** is the scheduled entry point; it calls the same setup node\nas **Run manually**, which is the one to use while testing.\n\n**Set niche, city and sheet name** holds the only five values you edit: search text,\ncity, `regionCode` (US, GB, CL, ES, MX), `languageCode` and worksheet name.",
+        "height": 540,
+        "width": 560,
+        "color": 7
       },
-      "id": "8aea10eb-66d3-42b6-947c-b7d4acddce9f",
-      "name": "NOTA - 1. EDIT HERE - the only five values you ",
+      "id": "17054eb0-d9d9-4609-8a60-053b440baa87",
+      "name": "NOTA - ## 1. Start and configure the search",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        60,
-        -220
+        40,
+        -140
       ]
     },
     {
       "parameters": {
-        "content": "2. GOOGLE PLACES (New)\nOne request per page, 20 results each, stops when nextPageToken is empty.\nAttach an HTTP Header Auth credential: X-Goog-Api-Key = your Places key.",
-        "height": 160,
-        "width": 460,
-        "color": 5
+        "content": "## 2. Search, flatten and deduplicate\n\n**Search businesses in Google Maps** calls Places API (New) `places:searchText`, one\nrequest per page of 20 and stops when `nextPageToken` is empty (at most 3 pages).\n\n**Flatten results** turns the pages into one row per business with a stable `placeId`,\nwhich is the dedupe key used by **Skip businesses already saved in earlier runs**: a\ndaily run appends only the businesses it has not seen before.",
+        "height": 320,
+        "width": 960,
+        "color": 7
       },
-      "id": "e07ef5b5-a243-4520-b6f8-cbcb3145b350",
-      "name": "NOTA - 2. GOOGLE PLACES (New)",
+      "id": "9e04b8b8-a463-4f85-8107-697a2f53bff2",
+      "name": "NOTA - ## 2. Search, flatten and deduplicate",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        700,
-        -220
+        620,
+        -140
       ]
     },
     {
       "parameters": {
-        "content": "3. DEDUPLICATE ACROSS RUNS\nplaceId values seen in previous executions are skipped, so a daily run appends only\nnew businesses. Clear the node's history if you want to start from zero.",
-        "height": 160,
-        "width": 420,
-        "color": 5
+        "content": "## 3. Keep the digital gap and save it\n\n**Keep only businesses with no website** sends the `hasWebsite = false` branch to\n**Append rows to Google Sheets**, one row per business.\n\nThe other branch ends in **Discarded: this business already has a website** and is not\nwritten anywhere.",
+        "height": 500,
+        "width": 580,
+        "color": 7
       },
-      "id": "74fc7f96-904c-44ee-898e-528c2214bc76",
-      "name": "NOTA - 3. DEDUPLICATE ACROSS RUNS",
+      "id": "f040f918-90a4-4a70-bbab-222afc9b2ecb",
+      "name": "NOTA - ## 3. Keep the digital gap and save it",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1080,
-        140
-      ]
-    },
-    {
-      "parameters": {
-        "content": "4. THE POINT OF THE LIST\nOnly businesses without a website (hasWebsite = false) reach the sheet.\nEverything that is filtered out ends in the 'false' branch and is not saved anywhere.",
-        "height": 160,
-        "width": 460,
-        "color": 5
-      },
-      "id": "41c0dee7-92fa-4c5c-97f5-60de93bb175e",
-      "name": "NOTA - 4. THE POINT OF THE LIST",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1080,
-        340
+        1600,
+        -200
       ]
     },
     {
@@ -94,7 +78,7 @@
           ]
         }
       },
-      "id": "cfa68682-6fa2-4bc6-a39b-03e4e8ec977e",
+      "id": "a561cc39-2978-4b79-a6a5-1b5276f747dd",
       "name": "Run every day at 08:00",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
@@ -105,7 +89,7 @@
     },
     {
       "parameters": {},
-      "id": "e0609064-2fbe-4742-a2f8-775137987c74",
+      "id": "fb91680e-e3e1-454d-88a5-7a460e819be9",
       "name": "Run manually (test with this one)",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
@@ -121,31 +105,31 @@
         "assignments": {
           "assignments": [
             {
-              "id": "34479fce-9987-4454-b248-f0bcd3ebe933",
+              "id": "78d9c5cc-e7ed-404c-92f0-71b10dc33695",
               "name": "niche",
               "value": "dentist",
               "type": "string"
             },
             {
-              "id": "4d95e2f9-f7b2-4789-a127-44fcc64e8904",
+              "id": "acf55642-7519-4f6d-8665-966e7089468c",
               "name": "city",
               "value": "Austin, TX",
               "type": "string"
             },
             {
-              "id": "a44488fb-3c39-447a-bef6-b30c8ed8d991",
+              "id": "410f2df4-8faa-438f-b036-6103933c9219",
               "name": "regionCode",
               "value": "US",
               "type": "string"
             },
             {
-              "id": "d9a25c5e-b6ce-44ab-adf8-98c1e07b6107",
+              "id": "bfd18681-a8c0-4eb0-b915-899d64892ded",
               "name": "languageCode",
               "value": "en",
               "type": "string"
             },
             {
-              "id": "cb427f86-87bf-43b9-9451-6f77c80caf15",
+              "id": "be28285f-b84e-475f-86ab-aebc8687ed8a",
               "name": "sheetName",
               "value": "Leads",
               "type": "string"
@@ -155,7 +139,7 @@
         },
         "options": {}
       },
-      "id": "728be3cd-e12e-4f14-9a38-b0e3d6cc8315",
+      "id": "e36f7907-97f3-478a-95df-15b90473ccae",
       "name": "Set niche, city and sheet name",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
@@ -205,7 +189,7 @@
           }
         }
       },
-      "id": "95aaf18d-db83-4393-a242-f3f350f18acb",
+      "id": "aa12d415-ab11-49da-a3be-15382e575149",
       "name": "Search businesses in Google Maps",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -220,7 +204,7 @@
         "language": "javaScript",
         "jsCode": "// Google Places (New) answers with pages, each one holding a \"places\" array.\n// This turns them into one item per business with a stable placeId, which is the dedupe key.\nconst cfg = $('Set niche, city and sheet name').first().json;\nconst out = [];\n\nfor (const item of $input.all()) {\n  const places = item.json.places || [];\n  for (const p of places) {\n    const web = p.websiteUri || '';\n    const addressParts = String(p.formattedAddress || '').split(',');\n    // A Google address ends with the country, so the locality is the second to last part\n    // (\"1234 Main St, Austin, TX, USA\" -> Austin).\n    const locality = addressParts.length > 1\n      ? addressParts[addressParts.length - 2].trim()\n      : (cfg.city || '');\n\n    out.push({\n      json: {\n        placeId: p.id || '',\n        name: (p.displayName && p.displayName.text) || '',\n        category: (p.primaryTypeDisplayName && p.primaryTypeDisplayName.text) || p.primaryType || '',\n        address: p.formattedAddress || '',\n        locality: locality,\n        phone: p.nationalPhoneNumber || p.internationalPhoneNumber || '',\n        website: web,\n        hasWebsite: Boolean(web),\n        rating: Number(p.rating || 0),\n        reviewCount: Number(p.userRatingCount || 0),\n        businessStatus: p.businessStatus || '',\n        googleMapsUri: p.googleMapsUri || '',\n        query: (cfg.niche || '') + ' in ' + (cfg.city || ''),\n        capturedAt: new Date().toISOString(),\n      },\n    });\n  }\n}\n\nif (out.length === 0) {\n  throw new Error('Google Places returned no results. Check the niche and the city in \"Set niche, city and sheet name\", and that Places API (New) is enabled for your key.');\n}\n\nreturn out;"
       },
-      "id": "208ebca5-4419-4a7b-8c5f-097fddaa4001",
+      "id": "5f6f0fa9-3fa4-4ad5-92f2-09de2ac37eb9",
       "name": "Flatten results into one row per business",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -239,7 +223,7 @@
           "historySize": 5000
         }
       },
-      "id": "444f189c-9c0c-4717-b881-0e39fd520c87",
+      "id": "3d1514bb-1fe4-427f-b8ed-650a3d930ec2",
       "name": "Skip businesses already saved in earlier runs",
       "type": "n8n-nodes-base.removeDuplicates",
       "typeVersion": 2,
@@ -259,7 +243,7 @@
           },
           "conditions": [
             {
-              "id": "8f28930e-f120-40f3-8a73-cfffdbae6cbc",
+              "id": "6cba3478-8ffc-4fb9-9db5-b787695313b0",
               "leftValue": "={{ $json.hasWebsite }}",
               "rightValue": "",
               "operator": {
@@ -274,7 +258,7 @@
         "looseTypeValidation": true,
         "options": {}
       },
-      "id": "1dee9a8b-4f53-4427-8f09-200068d67c01",
+      "id": "10915bd5-723b-4f33-a89b-73fe3000b8b6",
       "name": "Keep only businesses with no website",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -303,7 +287,7 @@
         },
         "options": {}
       },
-      "id": "11aa2709-bc96-4e49-8410-15572d5ebb13",
+      "id": "fd921d35-70a8-48f6-b678-c8e31e49a80e",
       "name": "Append rows to Google Sheets",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
@@ -314,7 +298,7 @@
     },
     {
       "parameters": {},
-      "id": "31a996da-efa5-4e92-b7d5-61f784e9f7f8",
+      "id": "9df516e2-4895-4ab1-8a3d-918900eef50c",
       "name": "Discarded: this business already has a website",
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
@@ -417,7 +401,7 @@
   },
   "staticData": null,
   "pinData": {},
-  "versionId": "b91c3acd-5d65-418d-aad3-13f4f8edc892",
+  "versionId": "1dc6ec6e-b315-4201-a01f-65abef471553",
   "meta": {
     "templateCredsSetupCompleted": false
   },
